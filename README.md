@@ -15,10 +15,10 @@ Group fairness can ensure equitable performance across different demographic sub
 
 ```
 Fair-FedMOE/
-├── dr_main_RETFound_intersectional.py    # DR detection with RETFound
-├── dr_main_DINOV3_intersectional.py      # DR detection with DINOv3
-├── glaucoma_main_RETFound_intersectional.py  # Glaucoma detection with RETFound
-├── glaucoma_main_DINOV3_intersectional.py    # Glaucoma detection with DINOv3
+├── dr_main_pfedMA_RETFound_intersectional.py    # DR detection with RETFound
+├── dr_main_pfedMA_DINOV3_intersectional.py      # DR detection with DINOv3
+├── glaucoma_main_pfedMA_RETFound_intersectional.py  # Glaucoma detection with RETFound
+├── glaucoma_main_pfedMA_DINOV3_intersectional.py    # Glaucoma detection with DINOv3
 ├── engine_finetune.py                           # Training and evaluation engine
 ├── utils/
 │   ├── models_vit.py      # FairViT_MoE model architecture
@@ -116,7 +116,7 @@ data/
 ### DR Detection with RETFound
 
 ```bash
-python dr_main_RETFound_intersectional.py \
+python dr_main_pfedMA_RETFound_intersectional.py \
     --model RETFound_prototype_MoE \
     --finetune ./checkpoints/RETFound_mae_natureCFP.pth \
     --batch_size 64 \
@@ -136,7 +136,7 @@ python dr_main_RETFound_intersectional.py \
 ### DR Detection with DINOv3
 
 ```bash
-python dr_main_DINOV3_intersectional.py \
+python dr_main_pfedMA_DINOV3_intersectional.py \
     --model DINOv3_prototype_MoE \
     --finetune ./checkpoints/dinov3_vitl16_pretrain.pth \
     --batch_size 64 \
@@ -156,7 +156,7 @@ python dr_main_DINOV3_intersectional.py \
 ### Glaucoma Detection with RETFound
 
 ```bash
-python glaucoma_main_RETFound_intersectional.py \
+python glaucoma_main_pfedMA_RETFound_intersectional.py \
     --model RETFound_prototype_MoE \
     --finetune ./checkpoints/RETFound_mae_natureCFP.pth \
     --batch_size 64 \
@@ -176,7 +176,7 @@ python glaucoma_main_RETFound_intersectional.py \
 ### Glaucoma Detection with DINOv3
 
 ```bash
-python glaucoma_main_DINOV3_intersectional.py \
+python glaucoma_main_pfedMA_DINOV3_intersectional.py \
     --model RETFound_prototype_MoE \
     --finetune ./checkpoints/dinov3_vitl16_pretrain.pth \
     --batch_size 64 \
